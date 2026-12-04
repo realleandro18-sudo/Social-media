@@ -54,7 +54,7 @@ export interface ContactLink {
 export const WHATSAPP_URL = 'https://wa.me/258833844852';
 
 export const PROFILE_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBcX547O6NvMo3_QesZ2RQIatJwv3qcDn6FAh5EUtk4VZQa0jcSLhKW91kU4mJ7E893q2ZZm5e8SIv9YSxP7Zkpo_rZfd9krkeDPETDSGpO6ntu1bOKFGNP8wrmbRRq9pLntGOD5erp-HE9MdJ8Kw8_NESUCVjKxKRSCYG6YD5qeED1bO6Jy2xNTP6Je3EMbXTs8S63Xn7OQF3wiTci7KAqQR6-V-PFrygPF6J8dgl1Q-VIHIcKuMMeGg';
+  '/assets/aistudio/WhatsApp_Image_2026-11-08_at_08.30.05-removebg-preview_a2bcb376.png';
 
 export const NAV_LINKS = [
   { href: '#sobre', label: 'Sobre Mim' },
