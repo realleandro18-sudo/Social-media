@@ -1,0 +1,373 @@
+export interface StatItem {
+  value: string;
+  label: string;
+}
+
+export interface EducationItem {
+  title: string;
+  period: string;
+  institution: string;
+  description?: string;
+  highlighted?: boolean;
+}
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  accent: 'primary' | 'secondary';
+  deliverables: string[];
+}
+
+export interface WorkItem {
+  id: string;
+  kicker: string;
+  title: string;
+  image: string;
+  alt: string;
+  aspect: '4:5' | '1:1' | '5:4' | '9:19';
+  fit: 'cover' | 'contain';
+  highlighted?: boolean;
+  client: string;
+  period: string;
+  metrics: { label: string; value: string }[];
+  summary: string;
+  highlights: string[];
+}
+
+export interface ProcessStep {
+  index: string;
+  title: string;
+  description: string;
+  accent: 'primary' | 'secondary';
+}
+
+export interface ContactLink {
+  id: string;
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+  copyValue?: string;
+}
+
+export const WHATSAPP_URL = 'https://wa.me/258833844852';
+
+export const PROFILE_IMAGE =
+  'https://lh3.googleusercontent.com/aida/ALJJyrBcX547O6NvMo3_QesZ2RQIatJwv3qcDn6FAh5EUtk4VZQa0jcSLhKW91kU4mJ7E893q2ZZm5e8SIv9YSxP7Zkpo_rZfd9krkeDPETDSGpO6ntu1bOKFGNP8wrmbRRq9pLntGOD5erp-HE9MdJ8Kw8_NESUCVjKxKRSCYG6YD5qeED1bO6Jy2xNTP6Je3EMbXTs8S63Xn7OQF3wiTci7KAqQR6-V-PFrygPF6J8dgl1Q-VIHIcKuMMeGg';
+
+export const NAV_LINKS = [
+  { href: '#sobre', label: 'Sobre Mim' },
+  { href: '#formacao', label: 'Formação' },
+  { href: '#atuacao', label: 'Atuação' },
+  { href: '#trabalhos', label: 'Trabalhos' },
+  { href: '#contactos', label: 'Contactos' },
+] as const;
+
+export const HERO_STATS: StatItem[] = [
+  { value: '+150 377', label: 'VISUALIZAÇÕES NO YOUTUBE (@DECIFRAPET)' },
+  { value: '+30 000', label: 'SEGUIDORES NO INSTAGRAM' },
+  { value: '+245 623', label: 'VISUALIZAÇÕES NO @ANALUSAF.OFICIAL' },
+  { value: '2026', label: 'ESTÁGIO BS INVESTIMENTOS' },
+];
+
+export const EDUCATION_LIST: EducationItem[] = [
+  {
+    title: 'Gestão e Administração Hospitalar',
+    period: '2024 – 2027',
+    institution: 'Universidade Católica de Moçambique (UCM) · 3.º Ano',
+  },
+  {
+    title: 'Curso de Marketing Digital',
+    period: '2024',
+    institution: 'Formação Integral (Brasil)',
+    description:
+      'Copywriting persuasivo, tráfego pago, crescimento orgânico no Instagram e modelagem de conteúdo.',
+  },
+  {
+    title: 'Curso de Vibe Coding',
+    period: '2025',
+    institution: 'Criação de Websites · Curso Integral',
+    description:
+      'Desenvolvimento ágil de websites modernos e páginas de conversão através de Vibe Coding.',
+  },
+  {
+    title: 'Estágio na BS Investimentos',
+    period: '2026',
+    institution: 'Criação de Conteúdo e Redes Sociais',
+    description:
+      'Experiência prática na produção de conteúdo corporativo e no uso estratégico das redes sociais para captação de clientes.',
+    highlighted: true,
+  },
+];
+
+export const SERVICES_LIST: ServiceItem[] = [
+  {
+    id: 'social-media',
+    title: 'Social Media',
+    description:
+      'Gestão de perfis, roteiros com ganchos fortes e posicionamento estratégico para atrair clientes.',
+    accent: 'primary',
+    deliverables: [
+      'Calendário editorial semanal',
+      'Roteiros com ganchos nos primeiros 3 segundos',
+      'Gestão de publicações e relatórios',
+    ],
+  },
+  {
+    id: 'editor-video',
+    title: 'Editor de Vídeo',
+    description:
+      'Edição dinâmica para Reels, TikTok e YouTube focada em retenção, ritmo e storytelling.',
+    accent: 'secondary',
+    deliverables: [
+      'Cortes dinâmicos de alta retenção',
+      'Legendagem e ritmo sonoro',
+      'Adaptação vertical 9:16 e YouTube',
+    ],
+  },
+  {
+    id: 'trafego-pago',
+    title: 'Gestor de Tráfego Pago',
+    description:
+      'Campanhas de anúncios segmentadas para levar a sua oferta diretamente ao público certo.',
+    accent: 'primary',
+    deliverables: [
+      'Estruturação de campanhas Meta Ads',
+      'Segmentação regional em Moçambique',
+      'Otimização semanal por custo de contacto',
+    ],
+  },
+  {
+    id: 'vibe-coding',
+    title: 'Vibe Coding',
+    description:
+      'Criação de websites modernos, rápidos e responsivos para fortalecer a presença da sua marca.',
+    accent: 'secondary',
+    deliverables: [
+      'Páginas orientadas à conversão',
+      'Integração direta com WhatsApp',
+      'Design responsivo para telemóvel e computador',
+    ],
+  },
+];
+
+const WORK_IMAGE_ENTRIES: {
+  id: string;
+  image: string;
+  aspect: '4:5' | '1:1' | '5:4' | '9:19';
+  dimensions: string;
+  fit: 'cover' | 'contain';
+  categoryLabel: string;
+}[] = [
+  {
+    id: 'trabalho-01',
+    image: 'https://i.ibb.co/TqDzyz9m/3.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-02',
+    image: 'https://i.ibb.co/SDJrXh3X/1.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-03',
+    image: 'https://i.ibb.co/nNX9z2mD/4.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-04',
+    image: 'https://i.ibb.co/qM5GXn5T/5.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-05',
+    image: 'https://i.ibb.co/gLGGK6hB/6.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-06',
+    image: 'https://i.ibb.co/4R9dpmzp/7.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-07',
+    image: 'https://i.ibb.co/2Gq7N0k/8.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-08',
+    image: 'https://i.ibb.co/hx5FX1KG/1.png',
+    aspect: '1:1',
+    dimensions: '1080 × 1080',
+    fit: 'contain',
+    categoryLabel: 'PUBLICAÇÃO 1:1',
+  },
+  {
+    id: 'trabalho-09',
+    image: 'https://i.ibb.co/fYGQPM10/2.png',
+    aspect: '1:1',
+    dimensions: '1080 × 1080',
+    fit: 'contain',
+    categoryLabel: 'PUBLICAÇÃO 1:1',
+  },
+  {
+    id: 'trabalho-10',
+    image: 'https://i.ibb.co/3mYHtFzp/2.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-11',
+    image: 'https://i.ibb.co/wrK9D6Sm/3.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-12',
+    image: 'https://i.ibb.co/TxzX0NfX/1.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-13',
+    image: 'https://i.ibb.co/SXZLMKSq/Whats-App-Image-2026-12-04-at-08-09-37.jpg',
+    aspect: '5:4',
+    dimensions: '1280 × 1039',
+    fit: 'contain',
+    categoryLabel: 'RESULTADO / MÉTRICAS',
+  },
+  {
+    id: 'trabalho-14',
+    image: 'https://i.ibb.co/N2ZBKfH2/Whats-App-Image-2026-12-04-at-08-13-22.jpg',
+    aspect: '9:19',
+    dimensions: '592 × 1280',
+    fit: 'contain',
+    categoryLabel: 'FORMATO VERTICAL',
+  },
+  {
+    id: 'trabalho-15',
+    image: 'https://i.ibb.co/wZZktyLz/Whats-App-Image-2026-12-04-at-08-13-23.jpg',
+    aspect: '4:5',
+    dimensions: '1076 × 1280',
+    fit: 'contain',
+    categoryLabel: 'SOCIAL MEDIA',
+  },
+];
+
+const TOTAL_WORKS = WORK_IMAGE_ENTRIES.length;
+
+export const WORKS_LIST: WorkItem[] = WORK_IMAGE_ENTRIES.map((entry, idx) => {
+  const num = String(idx + 1).padStart(2, '0');
+  return {
+    id: entry.id,
+    kicker: `PROJETO ${num} · ${entry.categoryLabel}`,
+    title: `Design & Social Media ${num}`,
+    image: entry.image,
+    alt: `Trabalho de Social Media e Design ${num} de Leandro Real`,
+    aspect: entry.aspect,
+    fit: entry.fit,
+    highlighted: idx === 1,
+    client: 'Portfólio Leandro Real',
+    period: '2025 – 2026',
+    metrics: [
+      { label: 'Formato', value: entry.dimensions },
+      { label: 'Peça', value: `${num} / ${TOTAL_WORKS}` },
+      { label: 'Área', value: 'Social Media' },
+    ],
+    summary:
+      'Peça visual criada para posicionamento de marca, comunicação clara nas redes sociais e atração de potenciais clientes.',
+    highlights: [
+      'Hierarquia visual pensada para leitura rápida no telemóvel.',
+      'Composição alinhada à identidade da marca e chamada para ação.',
+      'Formato otimizado para publicação orgânica e campanhas pagas.',
+    ],
+  };
+});
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    index: '01 · ESTRATÉGIA',
+    title: 'Planeamento e Roteiro',
+    description:
+      'Definição de linha editorial, ganchos nos primeiros segundos e roteiros pensados para atrair clientes.',
+    accent: 'primary',
+  },
+  {
+    index: '02 · PRODUÇÃO',
+    title: 'Gravação, Edição e Flyers',
+    description:
+      'Captação, edição dinâmica para retenção e criação de flyers alinhados à identidade da tua marca.',
+    accent: 'secondary',
+  },
+  {
+    index: '03 · CRESCIMENTO',
+    title: 'Publicação e Relatórios',
+    description:
+      'Gestão das publicações com o teu acompanhamento e envio de relatórios semanais e mensais.',
+    accent: 'primary',
+  },
+];
+
+export const MARQUEE_SUMMARY_TEXT =
+  'SOCIAL MEDIA · ROTEIRO · GRAVAÇÃO · EDIÇÃO · FLYERS · TRÁFEGO PAGO · VIBE CODING · YOUTUBE (@DECIFRAPET) · INSTAGRAM (@ANALUSAF.OFICIAL) · RELATÓRIOS SEMANAIS E MENSAIS · CLIQUE PARA WHATSAPP (833 844 852)';
+
+export const CONTACT_LINKS: ContactLink[] = [
+  {
+    id: 'whatsapp',
+    label: 'WHATSAPP DIRETO',
+    value: '833 844 852 / 877 811 469',
+    href: 'https://wa.me/258833844852',
+    external: true,
+    copyValue: '+258 833 844 852',
+  },
+  {
+    id: 'email',
+    label: 'E-MAIL',
+    value: 'realleandro18@gmail.com',
+    href: 'mailto:realleandro18@gmail.com',
+    external: false,
+    copyValue: 'realleandro18@gmail.com',
+  },
+  {
+    id: 'instagram',
+    label: 'INSTAGRAM',
+    value: '@leandromgreal',
+    href: 'https://instagram.com/leandromgreal',
+    external: true,
+  },
+  {
+    id: 'tiktok',
+    label: 'TIKTOK',
+    value: '@leandromgreal',
+    href: 'https://tiktok.com/@leandromgreal',
+    external: true,
+  },
+];

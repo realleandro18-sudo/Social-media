@@ -1,0 +1,676 @@
+<!DOCTYPE html><html lang="pt" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leandro Real — Social Media &amp; Portfólio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="83d928f239f2312a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#735C00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED01B',
+        'light-on-secondary-container': '#231B00',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFE083',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#EEC200',
+        'dark-on-secondary-container': '#231B00',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['152px', { lineHeight: '140px', letterSpacing: '-4px', fontWeight: '800' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@700;800&amp;family=Instrument+Sans:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes trabalhos-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-trabalhos-marquee {
+      display: flex;
+      width: max-content;
+      animation: trabalhos-marquee 28s linear infinite;
+    }
+    .trabalhos-marquee-wrap:hover .animate-trabalhos-marquee {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-bright border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#hero" class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Disponível" class="inline-block w-2.5 h-2.5 rounded-full bg-light-secondary-container border border-light-primary"></span>
+          <span class="font-headline text-title-lg text-light-primary tracking-tight" data-design-text-token="title-lg">LEANDRO REAL</span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#sobre" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sobre Mim</span>
+          </a>
+          <a href="#formacao" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Formação</span>
+          </a>
+          <a href="#atuacao" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Atuação</span>
+          </a>
+          <a href="#trabalhos" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Trabalhos</span>
+          </a>
+          <a href="#contatos" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contatos</span>
+          </a>
+        </nav>
+
+        <a href="https://wa.me/258833844852" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Falar no WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Parte 1: Hero -->
+      <section id="hero" class="bg-light-surface-bright overflow-hidden">
+        <div class="max-w-6xl mx-auto px-page-margin py-gutter-xl md:py-section flex flex-col items-center text-center gap-gutter-lg">
+          <span class="font-body text-label-sm text-light-primary uppercase tracking-widest" data-design-text-token="label-sm">
+            LEANDRO MANUEL GODINHO REAL
+          </span>
+
+          <div class="flex flex-col items-center gap-gutter-sm w-full">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-hero" class="font-display text-display-hero-mobile md:text-display-hero text-light-primary uppercase tracking-tight leading-none text-center">
+              SOCIAL MEDIA
+            </h1>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface uppercase tracking-tight text-center" data-design-text-token="display-lg">
+              Portfólio
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-center text-pretty pt-gutter-xs" data-design-text-token="body-lg">
+              Ajudo empresas a se posicionarem nas redes sociais com estratégia, roteiro e edição para atrair mais clientes.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <a href="https://wa.me/258833844852" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg">Falar no WhatsApp</span>
+            </a>
+            <a href="#trabalhos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-opacity duration-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg">Ver Trabalhos</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="bg-light-inverse-surface text-light-inverse-on-surface border-y border-light-outline-variant">
+          <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-secondary-container tabular-nums" data-design-text-token="headline-lg">+150 377</span>
+              <span class="font-body text-label-sm text-light-inverse-on-surface" data-design-text-token="label-sm">VIEWS NO YOUTUBE (@DECIFRAPET)</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-secondary-container tabular-nums" data-design-text-token="headline-lg">+30 000</span>
+              <span class="font-body text-label-sm text-light-inverse-on-surface" data-design-text-token="label-sm">SEGUIDORES NO INSTAGRAM</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-secondary-container tabular-nums" data-design-text-token="headline-lg">+245 623</span>
+              <span class="font-body text-label-sm text-light-inverse-on-surface" data-design-text-token="label-sm">VIEWS NO @ANALUSAF.OFICIAL</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-secondary-container tabular-nums" data-design-text-token="headline-lg">2026</span>
+              <span class="font-body text-label-sm text-light-inverse-on-surface" data-design-text-token="label-sm">ESTÁGIO BS INVESTIMENTOS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parte 2: Sobre Mim -->
+      <section id="sobre" class="bg-light-surface py-gutter-xl md:py-section border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary uppercase" data-design-text-token="headline-lg">
+              SOBRE MIM
+            </h2>
+            <div class="w-16 h-1 bg-light-secondary-container"></div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              21 anos • Criador de conteúdo desde 2024 • Moçambique
+            </p>
+            <div class="relative w-full bg-light-primary rounded-xl pt-gutter-lg px-gutter-md flex items-end justify-center mt-gutter-xs overflow-hidden">
+              <div class="absolute top-gutter-md right-gutter-md w-4 h-4 rounded-full bg-light-secondary-container" aria-hidden="true"></div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcX547O6NvMo3_QesZ2RQIatJwv3qcDn6FAh5EUtk4VZQa0jcSLhKW91kU4mJ7E893q2ZZm5e8SIv9YSxP7Zkpo_rZfd9krkeDPETDSGpO6ntu1bOKFGNP8wrmbRRq9pLntGOD5erp-HE9MdJ8Kw8_NESUCVjKxKRSCYG6YD5qeED1bO6Jy2xNTP6Je3EMbXTs8S63Xn7OQF3wiTci7KAqQR6-V-PFrygPF6J8dgl1Q-VIHIcKuMMeGg" alt="Foto de Leandro Manuel Godinho Real" class="w-full max-w-sm h-auto object-contain object-bottom relative z-10" data-stitch-original-src="559453d6e9a4306a===../../uploads/whatsapp_image_2026-11-08_at_08-30-05-re-a2bcb3.png">
+            </div>
+          </div>
+
+          <div class="md:col-span-7 flex flex-col gap-gutter-md border-l-2 border-light-primary pl-gutter-lg md:pl-gutter-xl">
+            <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+              Sou o <strong>Leandro Manuel Godinho Real</strong>, tenho 21 anos e ajudo empresas de qualquer área a criar conteúdo para as redes sociais e a atrair mais clientes através dele.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Comecei a criar conteúdo em 2024, no YouTube. Tentei várias vezes e nenhum vídeo chegou a viralizar, mas foi nessa fase que aprendi o essencial: escrever roteiros, criar ganchos que prendem a atenção nos primeiros segundos e contar histórias que as pessoas querem ver até ao fim.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Em 2025 passei para o Instagram e pus em prática tudo o que tinha aprendido. Consegui viralizar o perfil <strong>@analusaf.oficial</strong>, alcançando mais de <strong>30 mil seguidores</strong> e <strong>+245 623 visualizações</strong>.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Depois estagiei durante um mês na <strong>BS Investimentos</strong>. Ali vi de perto como as redes sociais funcionam para um negócio encontrar clientes e aprendi muito sobre criação de conteúdo. Foi aí que decidi usar esse conhecimento para ajudar outras empresas.
+            </p>
+
+            <div class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Resultados</h3>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                No YouTube, o meu canal <strong>@decifrapet</strong> (criado em março de 2026) já soma <strong>+150 377 visualizações</strong>, 815 subscritores e 33 vídeos publicados. No Instagram, o perfil <strong>@analusaf.oficial</strong> atingiu <strong>+30 mil seguidores</strong> e <strong>+245 623 visualizações</strong>.
+              </p>
+            </div>
+
+            <div class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">O que faço pela tua empresa</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Trato de todo o conteúdo, do início ao fim: planeio, crio os roteiros, gravo, edito, faço os flyers e publico. Fazemos isto sempre com o teu acompanhamento, e envio relatórios semanais e mensais para veres como as tuas redes estão a crescer.
+              </p>
+              <p class="font-body text-title-md text-light-on-surface pt-gutter-xs" data-design-text-token="title-md">
+                Fala comigo e vamos pôr a tua marca a aparecer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parte 3: Formação -->
+      <section id="formacao" class="bg-light-surface-container-low py-gutter-xl md:py-section border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b-2 border-light-primary pb-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary uppercase" data-design-text-token="headline-lg">
+              Formações
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Percurso académico, cursos práticos e experiência profissional.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-gutter-lg">
+            <!-- Formação 1: UCM -->
+            <article class="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                  Gestão e Administração Hospitalar
+                </h3>
+                <span class="font-body text-label-sm text-light-primary tabular-nums shrink-0" data-design-text-token="label-sm">2024 – 2027</span>
+              </div>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                Universidade Católica de Moçambique (UCM) • 3º Ano
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Formação superior focada em gestão estratégica, organização de processos e liderança.
+              </p>
+            </article>
+
+            <!-- Formação 2: Marketing Digital -->
+            <article class="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                  Curso de Marketing Digital
+                </h3>
+                <span class="font-body text-label-sm text-light-primary tabular-nums shrink-0" data-design-text-token="label-sm">2024</span>
+              </div>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                Formação Integral (Brasil)
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Copywriting persuasivo, tráfego pago, crescimento orgânico no Instagram e modelagem de conteúdo.
+              </p>
+            </article>
+
+            <!-- Formação 3: Vibe Coding -->
+            <article class="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                  Curso de Vibe Coding
+                </h3>
+                <span class="font-body text-label-sm text-light-primary tabular-nums shrink-0" data-design-text-token="label-sm">2025</span>
+              </div>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                Criação de Websites • Curso Integral
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Desenvolvimento ágil de websites modernos e páginas de conversão através de Vibe Coding.
+              </p>
+            </article>
+
+            <!-- Formação 4: Estágio BS Investimento -->
+            <article class="border-t-2 border-light-secondary-container pt-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                  Estágio na BS Investimento
+                </h3>
+                <span class="font-body text-label-sm text-light-primary tabular-nums shrink-0" data-design-text-token="label-sm">2026</span>
+              </div>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                Criação de Conteúdo &amp; Redes Sociais
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Experiência prática em produção de conteúdo corporativo e uso estratégico das redes sociais para captação de clientes.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parte 4: Área de Atuação -->
+      <section id="atuacao" class="bg-light-surface-bright py-gutter-xl md:py-section border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary uppercase" data-design-text-token="headline-lg">
+              Área de Atuação
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Quatro frentes integradas para posicionar a sua empresa e transformar atenção em clientes.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl items-start">
+            <article class="border-t-4 border-light-primary pt-gutter-md flex flex-col gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Social Media</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Gestão de perfis, roteiros com ganchos fortes e posicionamento estratégico para atrair clientes.
+              </p>
+            </article>
+
+            <article class="border-t-4 border-light-secondary-container pt-gutter-md flex flex-col gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Editor de Vídeo</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Edição dinâmica para Reels, TikTok e YouTube focada em retenção, ritmo e storytelling.
+              </p>
+            </article>
+
+            <article class="border-t-4 border-light-primary pt-gutter-md flex flex-col gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Gestor de Tráfego Pago</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+                Campanhas de anúncios segmentadas para levar a sua oferta diretamente ao público certo.
+              </p>
+            </article>
+
+            <article class="border-t-4 border-light-secondary-container pt-gutter-md flex flex-col gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Vibe Coding</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Criação de websites modernos, rápidos e responsivos para fortalecer a presença da sua marca.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parte 5: Trabalhos (Carrossel Automático 9:16) -->
+      <section id="trabalhos" class="bg-light-surface py-gutter-xl md:py-section border-b border-light-outline-variant overflow-hidden">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary uppercase" data-design-text-token="headline-lg">
+              Trabalhos
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Conteúdos em formato vertical, campanhas e projetos digitais produzidos.
+            </p>
+          </div>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            PASSE O RATO PARA PAUSAR
+          </span>
+        </div>
+
+        <div class="trabalhos-marquee-wrap w-full overflow-hidden">
+          <div id="trabalhos-track" class="animate-trabalhos-marquee gap-gutter-lg px-gutter-md">
+            <!-- Set 1 -->
+            <article class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_ohvP_JF8Th-P4JjQI2F2RXdN19kQMlEU_y5D1gH9BHvz5prLqyqaQ4w9YCGWYRwFq3JoOdtq8aap-8jeTBXhCgZQlxUkjQw9IAY18Vs0tIT3JWmbm5Z3ha83dHwpCUNzlZ4_nfe5d_wIjpB_6XoP6nWXxqfeXhFYbkS7KwOuHGKVswmxBoO57LNcCeGRrOQTk12NmqODOHDBeZzaJC_txqf2Wjxmu-TOFEKsYoforHAusHFQSPoNbFSGrERQnQ" alt="Canal YouTube @decifrapet com mais de 150 mil visualizações" class="w-full aspect-[9/16] object-cover" data-stitch-original-src="7ad52709585113c1===../../images/trabalho_youtube_viral.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">@DECIFRAPET • +150 377 VIEWS</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Roteiro &amp; Storytelling</h3>
+              </div>
+            </article>
+
+            <article class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border-2 border-light-secondary-container rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXF6uyAHUHJTIdb5WCkWRpjJ_Zz8_dd1XB7DjhWVtfxGzAmvr5EBkrNJ1Ux0oUpbKtghsTCs_-zm4h6BF6SU0D3h0jfTw7ZwmFtrAoeudknHk8KLZXRquadNTff1zGIiRayd_ADtnveFt8e50NJFUHF1xzEvxHqmfH04M2hL_1bJyErPppzBMn5zDOzknTA4EJySeVVuer3WvSmwjWByTWIO33hA9tFbVHpA7WBHGWSKiBRlpgcOZ7TW1FaEyT2eJS6A" alt="Perfil Instagram @analusaf.oficial com mais de 30 mil seguidores" class="w-full aspect-[9/16] object-cover" data-stitch-original-src="c09d3e5a9d4aa922===../../images/trabalho_instagram_reels.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">@ANALUSAF.OFICIAL • +30K</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">+245 623 Visualizações</h3>
+              </div>
+            </article>
+
+            <article class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col shadow-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYpUfb86J2BfhV9S2URSPYY-G5F-oc6DudtDHO2tdI2MjHCdf5g1rzTkzDd5K7PI2h_ukTs3LnQpsio1EYzSoeHxVDhsqeub8S31puht9bWn53ItPX15gGjhWT4y7JNJtCl2L5T490eAkLWsc7I-kgDttlAVPeXH4nAlk-fv8_CFks8_Zrf4kNX14mM2b2nrX37yUWWBa_JNJV-GhZprvcrN_8SYHm23MvyaIZPI9WLHMv7-lgAAhjB4u55uUVOdtreA" alt="Conteúdo corporativo na BS Investimentos" class="w-full aspect-[9/16] object-cover" data-stitch-original-src="cc8311d1bf81a069===../../images/trabalho_bs_investimento.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">BS INVESTIMENTOS</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Atração de Clientes</h3>
+              </div>
+            </article>
+
+            <article class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCe_o0trTMnCqnTPtve9XPuH6p4Axq1iS-_1jM-In1KFU_E33beCoNJnc6Gq94zGd3epYw0YaUI__2_2gDeFrz4t9TE5qjmDQ0WEe5n6Et9Szoji6uu-inJ-dHYwqxNp82uhDYNiN4PeVqkNc9uHl3-LHl81aV14M-C2375EEROZyzdlN6_IVGxlFWVUmo1G-1m2xaIVdENe9KOhSDVaNV6pOA4H3FRgTAyOJp5c1F91M7cXtnWvC4pJcC9Q64rqg" alt="Gestão de Tráfego Pago e Métricas" class="w-full aspect-[9/16] object-cover" data-stitch-original-src="17d2d7ed214db882===../../images/trabalho_trafego_pago.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">TRÁFEGO PAGO</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Campanhas &amp; Conversão</h3>
+              </div>
+            </article>
+
+            <article class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzyMKudaZvwU-QP4zFqbx3A1AddiYr2JcdmWcSc-vl11cV6M9kAA2R-dz07Fc7gfXotLVt9jU1ruR3TrbK6YJnV_35IMqzkCnnI-xUbZs4ndXQYmPHX9F3qWAvKvzwDIWJe88Mm4fCbVKsF-tRAgEL8swj6ZSB-9lS94a30nvDtI_TdC1iwhzob0Oy7GatMARGkpI5zDALkSTBOy2pOK44C3m08vDvlD_Mg8qy6M4uVQJAk7cPEmASsvfxYcw3" alt="Websites criados com Vibe Coding" class="w-full aspect-[9/16] object-cover" data-stitch-original-src="4d1798cb5d08fe08===../../images/trabalho_vibe_coding.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">VIBE CODING</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Websites Modernos</h3>
+              </div>
+            </article>
+
+            <!-- Set 2 (duplicate for seamless infinite scroll) -->
+            <article aria-hidden="true" class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_ohvP_JF8Th-P4JjQI2F2RXdN19kQMlEU_y5D1gH9BHvz5prLqyqaQ4w9YCGWYRwFq3JoOdtq8aap-8jeTBXhCgZQlxUkjQw9IAY18Vs0tIT3JWmbm5Z3ha83dHwpCUNzlZ4_nfe5d_wIjpB_6XoP6nWXxqfeXhFYbkS7KwOuHGKVswmxBoO57LNcCeGRrOQTk12NmqODOHDBeZzaJC_txqf2Wjxmu-TOFEKsYoforHAusHFQSPoNbFSGrERQnQ" alt class="w-full aspect-[9/16] object-cover" data-stitch-original-src="7ad52709585113c1===../../images/trabalho_youtube_viral.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">@DECIFRAPET • +150 377 VIEWS</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Roteiro &amp; Storytelling</h3>
+              </div>
+            </article>
+
+            <article aria-hidden="true" class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border-2 border-light-secondary-container rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXF6uyAHUHJTIdb5WCkWRpjJ_Zz8_dd1XB7DjhWVtfxGzAmvr5EBkrNJ1Ux0oUpbKtghsTCs_-zm4h6BF6SU0D3h0jfTw7ZwmFtrAoeudknHk8KLZXRquadNTff1zGIiRayd_ADtnveFt8e50NJFUHF1xzEvxHqmfH04M2hL_1bJyErPppzBMn5zDOzknTA4EJySeVVuer3WvSmwjWByTWIO33hA9tFbVHpA7WBHGWSKiBRlpgcOZ7TW1FaEyT2eJS6A" alt class="w-full aspect-[9/16] object-cover" data-stitch-original-src="c09d3e5a9d4aa922===../../images/trabalho_instagram_reels.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">@ANALUSAF.OFICIAL • +30K</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">+245 623 Visualizações</h3>
+              </div>
+            </article>
+
+            <article aria-hidden="true" class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col shadow-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYpUfb86J2BfhV9S2URSPYY-G5F-oc6DudtDHO2tdI2MjHCdf5g1rzTkzDd5K7PI2h_ukTs3LnQpsio1EYzSoeHxVDhsqeub8S31puht9bWn53ItPX15gGjhWT4y7JNJtCl2L5T490eAkLWsc7I-kgDttlAVPeXH4nAlk-fv8_CFks8_Zrf4kNX14mM2b2nrX37yUWWBa_JNJV-GhZprvcrN_8SYHm23MvyaIZPI9WLHMv7-lgAAhjB4u55uUVOdtreA" alt class="w-full aspect-[9/16] object-cover" data-stitch-original-src="cc8311d1bf81a069===../../images/trabalho_bs_investimento.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">BS INVESTIMENTOS</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Atração de Clientes</h3>
+              </div>
+            </article>
+
+            <article aria-hidden="true" class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCe_o0trTMnCqnTPtve9XPuH6p4Axq1iS-_1jM-In1KFU_E33beCoNJnc6Gq94zGd3epYw0YaUI__2_2gDeFrz4t9TE5qjmDQ0WEe5n6Et9Szoji6uu-inJ-dHYwqxNp82uhDYNiN4PeVqkNc9uHl3-LHl81aV14M-C2375EEROZyzdlN6_IVGxlFWVUmo1G-1m2xaIVdENe9KOhSDVaNV6pOA4H3FRgTAyOJp5c1F91M7cXtnWvC4pJcC9Q64rqg" alt class="w-full aspect-[9/16] object-cover" data-stitch-original-src="17d2d7ed214db882===../../images/trabalho_trafego_pago.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">TRÁFEGO PAGO</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Campanhas &amp; Conversão</h3>
+              </div>
+            </article>
+
+            <article aria-hidden="true" class="w-56 md:w-64 shrink-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzyMKudaZvwU-QP4zFqbx3A1AddiYr2JcdmWcSc-vl11cV6M9kAA2R-dz07Fc7gfXotLVt9jU1ruR3TrbK6YJnV_35IMqzkCnnI-xUbZs4ndXQYmPHX9F3qWAvKvzwDIWJe88Mm4fCbVKsF-tRAgEL8swj6ZSB-9lS94a30nvDtI_TdC1iwhzob0Oy7GatMARGkpI5zDALkSTBOy2pOK44C3m08vDvlD_Mg8qy6M4uVQJAk7cPEmASsvfxYcw3" alt class="w-full aspect-[9/16] object-cover" data-stitch-original-src="4d1798cb5d08fe08===../../images/trabalho_vibe_coding.jpg">
+              <div class="p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">VIBE CODING</span>
+                <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Websites Modernos</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parte 5.5: Como Funciona + Faixa Rolante com Resumo -->
+      <section id="processo" class="bg-light-surface-bright py-gutter-xl md:py-section border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary uppercase" data-design-text-token="headline-lg">
+              Como Trabalho
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Do planeamento aos relatórios mensais, com acompanhamento contínuo para a tua empresa.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+            <div class="border-t-2 border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">01 • ESTRATÉGIA</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Planeamento &amp; Roteiro</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Definição de linha editorial, ganchos nos primeiros segundos e roteiros pensados para atrair clientes.
+              </p>
+            </div>
+            <div class="border-t-2 border-light-secondary-container pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">02 • PRODUÇÃO</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Gravação, Edição &amp; Flyers</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Captação, edição dinâmica para retenção e criação de flyers alinhados à identidade da tua marca.
+              </p>
+            </div>
+            <div class="border-t-2 border-light-primary pt-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">03 • CRESCIMENTO</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Publicação &amp; Relatórios</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Gestão das publicações com o teu acompanhamento e envio de relatórios semanais e mensais.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Faixa Rolante com Resumo (Link Direto WhatsApp) -->
+      <a href="https://wa.me/258833844852" target="_blank" rel="noopener noreferrer" aria-label="Falar com Leandro Real no WhatsApp 833844852" class="block bg-light-secondary-container text-light-on-secondary-container py-gutter-md overflow-hidden border-b border-light-primary hover:opacity-95 transition-opacity duration-state-change">
+        <div class="trabalhos-marquee-wrap w-full overflow-hidden">
+          <div class="animate-trabalhos-marquee gap-gutter-xl items-center">
+            <span class="font-headline text-title-lg uppercase tracking-wide shrink-0" data-design-text-token="title-lg">
+              SOCIAL MEDIA • ROTEIRO • GRAVAÇÃO • EDIÇÃO • FLYERS • TRÁFEGO PAGO • VIBE CODING • +150 377 VIEWS YOUTUBE (@DECIFRAPET) • +30 MIL SEGUIDORES &amp; +245 623 VIEWS (@ANALUSAF.OFICIAL) • RELATÓRIOS SEMANAIS E MENSAIS • CLIQUE PARA WHATSAPP (833 844 852)
+            </span>
+            <span aria-hidden="true" class="font-headline text-title-lg uppercase tracking-wide shrink-0" data-design-text-token="title-lg">
+              SOCIAL MEDIA • ROTEIRO • GRAVAÇÃO • EDIÇÃO • FLYERS • TRÁFEGO PAGO • VIBE CODING • +150 377 VIEWS YOUTUBE (@DECIFRAPET) • +30 MIL SEGUIDORES &amp; +245 623 VIEWS (@ANALUSAF.OFICIAL) • RELATÓRIOS SEMANAIS E MENSAIS • CLIQUE PARA WHATSAPP (833 844 852)
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Parte 6: Contatos -->
+      <section id="contatos" class="bg-light-primary text-light-on-primary py-gutter-xl md:py-section">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary uppercase" data-design-text-token="headline-lg">
+                Contatos
+              </h2>
+              <p class="font-body text-body-lg text-light-on-primary max-w-prose" data-design-text-token="body-lg">
+                Vamos posicionar a sua empresa nas redes sociais e atrair mais clientes?
+              </p>
+            </div>
+            <a href="https://wa.me/258833844852" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="self-start inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-opacity duration-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">Falar no WhatsApp Agora</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-gutter-xl gap-y-gutter-lg">
+            <a href="https://wa.me/258833844852" target="_blank" rel="noopener noreferrer" class="border-t border-light-on-primary/30 pt-gutter-md flex items-center justify-between gap-gutter-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-secondary-container" data-design-text-token="label-sm">WHATSAPP DIRETO</span>
+                <span class="font-title text-title-md text-light-on-primary tabular-nums" data-design-text-token="title-md">833 844 852 / 877 811 469</span>
+              </div>
+              <span class="material-symbols-outlined text-light-secondary-container text-title-md" aria-hidden="true">north_east</span>
+            </a>
+
+            <a href="mailto:realleandro18@gmail.com" class="border-t border-light-on-primary/30 pt-gutter-md flex items-center justify-between gap-gutter-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-secondary-container" data-design-text-token="label-sm">EMAIL</span>
+                <span class="font-title text-title-md text-light-on-primary break-all" data-design-text-token="title-md">realleandro18@gmail.com</span>
+              </div>
+              <span class="material-symbols-outlined text-light-secondary-container text-title-md" aria-hidden="true">north_east</span>
+            </a>
+
+            <a href="https://instagram.com/leandromgreal" target="_blank" rel="noopener noreferrer" class="border-t border-light-on-primary/30 pt-gutter-md flex items-center justify-between gap-gutter-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-secondary-container" data-design-text-token="label-sm">INSTAGRAM</span>
+                <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">@leandromgreal</span>
+              </div>
+              <span class="material-symbols-outlined text-light-secondary-container text-title-md" aria-hidden="true">north_east</span>
+            </a>
+
+            <a href="https://tiktok.com/@leandromgreal" target="_blank" rel="noopener noreferrer" class="border-t border-light-on-primary/30 pt-gutter-md flex items-center justify-between gap-gutter-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-secondary-container" data-design-text-token="label-sm">TIKTOK</span>
+                <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">@leandromgreal</span>
+              </div>
+              <span class="material-symbols-outlined text-light-secondary-container text-title-md" aria-hidden="true">north_east</span>
+            </a>
+
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="border-t border-light-on-primary/30 pt-gutter-md flex items-center justify-between gap-gutter-md hover:opacity-80 transition-opacity duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-secondary-container" data-design-text-token="label-sm">FACEBOOK</span>
+                <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Leandro Real</span>
+              </div>
+              <span class="material-symbols-outlined text-light-secondary-container text-title-md" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-lg">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+          © 2026 LEANDRO MANUEL GODINHO REAL — PORTFÓLIO SOCIAL MEDIA
+        </p>
+        <p class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">
+          AZUL • BRANCO • AMARELO
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const grid = document.getElementById('trabalhos-grid');
+      const prev = document.getElementById('carousel-prev');
+      const next = document.getElementById('carousel-next');
+      if (!grid || !prev || !next) return;
+
+      prev.addEventListener('click', function () {
+        const last = grid.lastElementChild;
+        if (last) grid.insertBefore(last, grid.firstElementChild);
+      });
+
+      next.addEventListener('click', function () {
+        const first = grid.firstElementChild;
+        if (first) grid.appendChild(first);
+      });
+    })();
+  </script>
+
+
+</body></html>

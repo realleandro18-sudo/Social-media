@@ -1,0 +1,58 @@
+import { useState } from 'react';
+
+interface SafeImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+  fallbackTitle?: string;
+  fallbackSubtitle?: string;
+  darkFallback?: boolean;
+}
+
+export function SafeImage({
+  src,
+  alt,
+  className = '',
+  fallbackTitle,
+  fallbackSubtitle,
+  darkFallback = false,
+}: SafeImageProps) {
+  const [hasError, setHasError] = useState(false);
+
+  if (hasError) {
+    return (
+      <div
+        role="img"
+        aria-label={alt || fallbackTitle || 'Imagem do portfólio'}
+        className={`flex flex-col items-center justify-center p-6 text-center select-none ${
+          darkFallback
+            ? 'bg-light-primary text-light-on-primary'
+            : 'bg-light-surface-container text-light-primary'
+        } ${className}`}
+      >
+        <span className="font-headline text-title-lg uppercase tracking-tight">
+          {fallbackTitle || 'Leandro Real'}
+        </span>
+        {fallbackSubtitle && (
+          <span
+            className={`mt-1 font-body text-label-sm ${
+              darkFallback ? 'text-light-secondary-container' : 'text-light-on-surface-variant'
+            }`}
+          >
+            {fallbackSubtitle}
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      referrerPolicy="no-referrer"
+      onError={() => setHasError(true)}
+      className={className}
+    />
+  );
+}
