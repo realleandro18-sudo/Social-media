@@ -13,6 +13,7 @@ import { Navbar } from './components/Navbar';
 import { Process } from './components/Process';
 import { ProjectModal } from './components/ProjectModal';
 import { Services } from './components/Services';
+import { Videos } from './components/Videos';
 import { WorksCarousel } from './components/WorksCarousel';
 import { WORKS_LIST, type WorkItem } from './data/portfolioData';
 
@@ -37,6 +38,7 @@ export default function App() {
         <Education />
         <Services />
         <WorksCarousel onSelectWork={setSelectedWork} />
+        <Videos />
         <Process />
         <Contact />
       </main>

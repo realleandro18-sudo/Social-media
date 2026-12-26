@@ -139,7 +139,7 @@
 .animate-trabalhos-marquee {
   display: flex;
   width: max-content;
-  animation: trabalhos-marquee 60s linear infinite;
+  animation: trabalhos-marquee 92s linear infinite;
 }
 
 .animate-trabalhos-marquee.is-paused {

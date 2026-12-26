@@ -25,7 +25,7 @@ export interface WorkItem {
   title: string;
   image: string;
   alt: string;
-  aspect: '4:5' | '1:1' | '5:4' | '9:19';
+  aspect: '4:5' | '1:1' | '5:4' | '9:19' | '9:16' | '16:9';
   fit: 'cover' | 'contain';
   highlighted?: boolean;
   client: string;
@@ -33,6 +33,16 @@ export interface WorkItem {
   metrics: { label: string; value: string }[];
   summary: string;
   highlights: string[];
+}
+
+export interface VideoItem {
+  id: string;
+  youtubeId: string;
+  title: string;
+  channel: string;
+  channelUrl: string;
+  url: string;
+  highlighted?: boolean;
 }
 
 export interface ProcessStep {
@@ -54,7 +64,7 @@ export interface ContactLink {
 export const WHATSAPP_URL = 'https://wa.me/258833844852';
 
 export const PROFILE_IMAGE =
-  '/assets/aistudio/WhatsApp_Image_2026-11-08_at_08.30.05-removebg-preview_a2bcb376.png';
+  'https://lh3.googleusercontent.com/aida/ALJJyrBcX547O6NvMo3_QesZ2RQIatJwv3qcDn6FAh5EUtk4VZQa0jcSLhKW91kU4mJ7E893q2ZZm5e8SIv9YSxP7Zkpo_rZfd9krkeDPETDSGpO6ntu1bOKFGNP8wrmbRRq9pLntGOD5erp-HE9MdJ8Kw8_NESUCVjKxKRSCYG6YD5qeED1bO6Jy2xNTP6Je3EMbXTs8S63Xn7OQF3wiTci7KAqQR6-V-PFrygPF6J8dgl1Q-VIHIcKuMMeGg';
 
 export const NAV_LINKS = [
   { href: '#sobre', label: 'Sobre Mim' },
@@ -155,7 +165,7 @@ export const SERVICES_LIST: ServiceItem[] = [
 const WORK_IMAGE_ENTRIES: {
   id: string;
   image: string;
-  aspect: '4:5' | '1:1' | '5:4' | '9:19';
+  aspect: '4:5' | '1:1' | '5:4' | '9:19' | '9:16' | '16:9';
   dimensions: string;
   fit: 'cover' | 'contain';
   categoryLabel: string;
@@ -258,9 +268,9 @@ const WORK_IMAGE_ENTRIES: {
   },
   {
     id: 'trabalho-13',
-    image: 'https://i.ibb.co/SXZLMKSq/Whats-App-Image-2026-12-04-at-08-09-37.jpg',
-    aspect: '5:4',
-    dimensions: '1280 × 1039',
+    image: 'https://i.ibb.co/whPh2dX5/imagem-2026-12-26-184838227.png',
+    aspect: '16:9',
+    dimensions: '1366 × 768',
     fit: 'contain',
     categoryLabel: 'RESULTADO / MÉTRICAS',
   },
@@ -279,6 +289,70 @@ const WORK_IMAGE_ENTRIES: {
     dimensions: '1076 × 1280',
     fit: 'contain',
     categoryLabel: 'SOCIAL MEDIA',
+  },
+  {
+    id: 'trabalho-16',
+    image: 'https://i.ibb.co/PGxHMFTp/A-felicidade-vem-4.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-17',
+    image: 'https://i.ibb.co/h1n7Km9H/A-felicidade-vem.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-18',
+    image: 'https://i.ibb.co/sLvrzKq/restaurantealialfenas-pindown-io-1798287690.jpg',
+    aspect: '9:16',
+    dimensions: '1080 × 1920',
+    fit: 'contain',
+    categoryLabel: 'FORMATO VERTICAL',
+  },
+  {
+    id: 'trabalho-19',
+    image: 'https://i.ibb.co/VXXK9Gf/1.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-20',
+    image: 'https://i.ibb.co/YF9jhRyX/2.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-21',
+    image: 'https://i.ibb.co/7tqR0bHf/3.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-22',
+    image: 'https://i.ibb.co/MyxZxhvM/5.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
+  },
+  {
+    id: 'trabalho-23',
+    image: 'https://i.ibb.co/rKSv8pfN/6.png',
+    aspect: '4:5',
+    dimensions: '1080 × 1350',
+    fit: 'cover',
+    categoryLabel: 'CARROSSEL / FLYER',
   },
 ];
 
@@ -311,6 +385,34 @@ export const WORKS_LIST: WorkItem[] = WORK_IMAGE_ENTRIES.map((entry, idx) => {
     ],
   };
 });
+
+export const VIDEOS_LIST: VideoItem[] = [
+  {
+    id: 'video-01',
+    youtubeId: '7qTajMDIyU8',
+    title: 'Ter muitos seguidores não quer dizer que tens muitos clientes',
+    channel: 'tudo 30parum',
+    channelUrl: 'https://www.youtube.com/@tudo30parum65',
+    url: 'https://youtube.com/shorts/7qTajMDIyU8',
+  },
+  {
+    id: 'video-02',
+    youtubeId: 'n6b_eZDtFxM',
+    title: 'Vou fazer 100 mil no próximo ano',
+    channel: 'tudo 30parum',
+    channelUrl: 'https://www.youtube.com/@tudo30parum65',
+    url: 'https://youtube.com/shorts/n6b_eZDtFxM',
+    highlighted: true,
+  },
+  {
+    id: 'video-03',
+    youtubeId: 'Su8c-rWVJ9U',
+    title: 'As 3 coisas que um cliente olha no teu perfil',
+    channel: 'tudo 30parum',
+    channelUrl: 'https://www.youtube.com/@tudo30parum65',
+    url: 'https://youtube.com/shorts/Su8c-rWVJ9U',
+  },
+];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
