@@ -52,7 +52,7 @@ export function Process() {
         className="block bg-light-secondary-container text-light-on-secondary-container py-gutter-md overflow-hidden border-b border-light-primary hover:opacity-95 transition-opacity duration-state-change"
       >
         <div className="trabalhos-marquee-wrap w-full overflow-hidden">
-          <div className="animate-trabalhos-marquee gap-gutter-xl items-center">
+          <div className="animate-summary-marquee gap-gutter-xl items-center">
             <span className="font-headline text-title-lg uppercase tracking-wide shrink-0">
               {MARQUEE_SUMMARY_TEXT}
             </span>

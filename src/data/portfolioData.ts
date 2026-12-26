@@ -441,7 +441,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const MARQUEE_SUMMARY_TEXT =
   'SOCIAL MEDIA · ROTEIRO · GRAVAÇÃO · EDIÇÃO · FLYERS · TRÁFEGO PAGO · VIBE CODING · YOUTUBE (@DECIFRAPET) · INSTAGRAM (@ANALUSAF.OFICIAL) · RELATÓRIOS SEMANAIS E MENSAIS · CLIQUE PARA WHATSAPP (833 844 852)';
 
-export const CONTACT_LINKS: ContactLink[] = [
+export const SOCIAL_HANDLE = '@leandromgreal';
+
+export const DIRECT_CONTACTS: ContactLink[] = [
   {
     id: 'whatsapp',
     label: 'WHATSAPP DIRETO',
@@ -458,18 +460,35 @@ export const CONTACT_LINKS: ContactLink[] = [
     external: false,
     copyValue: 'realleandro18@gmail.com',
   },
+];
+
+export const SOCIAL_LINKS: ContactLink[] = [
   {
     id: 'instagram',
-    label: 'INSTAGRAM',
+    label: 'Instagram',
     value: '@leandromgreal',
-    href: 'https://instagram.com/leandromgreal',
+    href: 'https://www.instagram.com/leandromgreal',
     external: true,
   },
   {
     id: 'tiktok',
-    label: 'TIKTOK',
+    label: 'TikTok',
     value: '@leandromgreal',
-    href: 'https://tiktok.com/@leandromgreal',
+    href: 'https://www.tiktok.com/@leandromgreal',
+    external: true,
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    value: '@leandromgreal',
+    href: 'https://www.facebook.com/profile.php?id=61596056083111',
+    external: true,
+  },
+  {
+    id: 'threads',
+    label: 'Threads',
+    value: '@leandromgreal',
+    href: 'https://www.threads.net/@leandromgreal',
     external: true,
   },
 ];

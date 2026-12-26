@@ -150,6 +150,26 @@
   animation-play-state: paused;
 }
 
+.animate-videos-marquee {
+  display: flex;
+  width: max-content;
+  animation: trabalhos-marquee 24s linear infinite;
+}
+
+.animate-videos-marquee.is-paused {
+  animation-play-state: paused;
+}
+
+.animate-summary-marquee {
+  display: flex;
+  width: max-content;
+  animation: trabalhos-marquee 28s linear infinite;
+}
+
+.trabalhos-marquee-wrap:hover .animate-summary-marquee {
+  animation-play-state: paused;
+}
+
 .scroll-reveal {
   transition-property: opacity, transform;
   transition-duration: 500ms;
@@ -173,7 +193,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-trabalhos-marquee {
+  .animate-trabalhos-marquee,
+  .animate-videos-marquee,
+  .animate-summary-marquee {
     animation-play-state: paused;
   }
   .scroll-reveal {

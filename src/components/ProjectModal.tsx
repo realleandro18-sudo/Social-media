@@ -1,6 +1,16 @@
-import { useEffect } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  RotateCcw,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 import { WHATSAPP_URL, type WorkItem } from '../data/portfolioData';
+import { downloadImage } from '../utils/downloadImage';
 import { SafeImage } from './SafeImage';
 
 interface ProjectModalProps {
@@ -10,7 +20,37 @@ interface ProjectModalProps {
   onNext: () => void;
 }
 
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 3;
+const ZOOM_STEP = 0.5;
+
 export function ProjectModal({ work, onClose, onPrev, onNext }: ProjectModalProps) {
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [downloadState, setDownloadState] = useState<'idle' | 'loading' | 'done'>('idle');
+  const dragStartRef = useRef<{ x: number; y: number; originX: number; originY: number } | null>(
+    null
+  );
+  const downloadTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+    setDownloadState('idle');
+    if (downloadTimerRef.current !== null) {
+      window.clearTimeout(downloadTimerRef.current);
+      downloadTimerRef.current = null;
+    }
+  }, [work?.id]);
+
+  useEffect(() => {
+    return () => {
+      if (downloadTimerRef.current !== null) {
+        window.clearTimeout(downloadTimerRef.current);
+      }
+    };
+  }, []);
+
   useEffect(() => {
     if (!work) return;
     const prevOverflow = document.body.style.overflow;
@@ -20,6 +60,16 @@ export function ProjectModal({ work, onClose, onPrev, onNext }: ProjectModalProp
       if (event.key === 'Escape') onClose();
       if (event.key === 'ArrowLeft') onPrev();
       if (event.key === 'ArrowRight') onNext();
+      if (event.key === '+' || event.key === '=') {
+        setZoom((z) => Math.min(MAX_ZOOM, Number((z + ZOOM_STEP).toFixed(1))));
+      }
+      if (event.key === '-') {
+        setZoom((z) => {
+          const next = Math.max(MIN_ZOOM, Number((z - ZOOM_STEP).toFixed(1)));
+          if (next === 1) setPan({ x: 0, y: 0 });
+          return next;
+        });
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -29,6 +79,79 @@ export function ProjectModal({ work, onClose, onPrev, onNext }: ProjectModalProp
   }, [work, onClose, onPrev, onNext]);
 
   if (!work) return null;
+
+  const handleZoomIn = () => {
+    setZoom((z) => Math.min(MAX_ZOOM, Number((z + ZOOM_STEP).toFixed(1))));
+  };
+
+  const handleZoomOut = () => {
+    setZoom((z) => {
+      const next = Math.max(MIN_ZOOM, Number((z - ZOOM_STEP).toFixed(1)));
+      if (next === 1) setPan({ x: 0, y: 0 });
+      return next;
+    });
+  };
+
+  const handleResetZoom = () => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  };
+
+  const handleToggleZoom = () => {
+    if (zoom > 1) {
+      handleResetZoom();
+    } else {
+      setZoom(2);
+    }
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (zoom <= 1) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragStartRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      originX: pan.x,
+      originY: pan.y,
+    };
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStartRef.current || zoom <= 1) return;
+    const dx = event.clientX - dragStartRef.current.x;
+    const dy = event.clientY - dragStartRef.current.y;
+    setPan({
+      x: dragStartRef.current.originX + dx,
+      y: dragStartRef.current.originY + dy,
+    });
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartRef.current) {
+      try {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      } catch {
+        // Ignore if pointer capture was already released
+      }
+      dragStartRef.current = null;
+    }
+  };
+
+  const handleDownload = async () => {
+    if (downloadState === 'loading') return;
+    if (downloadTimerRef.current !== null) {
+      window.clearTimeout(downloadTimerRef.current);
+      downloadTimerRef.current = null;
+    }
+    setDownloadState('loading');
+    const safeSlug = work.id.replace(/[^a-z0-9-_]/gi, '-').toLowerCase();
+    await downloadImage(work.image, `leandro-real-${safeSlug}`);
+    setDownloadState('done');
+    downloadTimerRef.current = window.setTimeout(() => {
+      setDownloadState((current) => (current === 'done' ? 'idle' : current));
+      downloadTimerRef.current = null;
+    }, 2000);
+  };
 
   return (
     <div
@@ -51,15 +174,93 @@ export function ProjectModal({ work, onClose, onPrev, onNext }: ProjectModalProp
           <X className="w-5 h-5" />
         </button>
 
-        <div className="md:col-span-5 bg-light-surface-container-low p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-light-outline-variant">
-          <div className="w-full max-w-[320px] aspect-[4/5] rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-            <SafeImage
-              src={work.image}
-              alt={work.alt}
-              className="w-full h-full object-contain"
-              fallbackTitle={work.title}
-              fallbackSubtitle={work.kicker}
-            />
+        <div className="md:col-span-5 bg-light-surface-container-low p-6 flex flex-col items-center justify-center gap-4 border-b md:border-b-0 md:border-r border-light-outline-variant">
+          <div
+            onDoubleClick={handleToggleZoom}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            className={`w-full max-w-[320px] aspect-[4/5] rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest ${
+              zoom > 1 ? 'touch-none cursor-grab active:cursor-grabbing' : 'touch-auto cursor-zoom-in'
+            }`}
+            title={
+              zoom > 1
+                ? 'Arraste para mover ou clique duas vezes para repor'
+                : 'Clique duas vezes para fazer zoom'
+            }
+          >
+            <div
+              className="w-full h-full transition-transform duration-150 ease-out"
+              style={{
+                transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+                transformOrigin: 'center center',
+              }}
+            >
+              <SafeImage
+                src={work.image}
+                alt={work.alt}
+                className="w-full h-full object-contain pointer-events-auto"
+                fallbackTitle={work.title}
+                fallbackSubtitle={work.kicker}
+              />
+            </div>
+          </div>
+
+          <div className="w-full max-w-[320px] flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1 bg-light-surface-bright border border-light-outline-variant rounded-md p-1">
+              <button
+                type="button"
+                onClick={handleZoomOut}
+                disabled={zoom <= MIN_ZOOM}
+                aria-label="Diminuir zoom"
+                className="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface hover:bg-light-surface-container-low disabled:opacity-40 disabled:pointer-events-none transition-colors duration-state-change"
+              >
+                <ZoomOut className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <span className="px-1.5 font-body text-label-sm text-light-on-surface tabular-nums min-w-[44px] text-center">
+                {Math.round(zoom * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={handleZoomIn}
+                disabled={zoom >= MAX_ZOOM}
+                aria-label="Aumentar zoom"
+                className="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface hover:bg-light-surface-container-low disabled:opacity-40 disabled:pointer-events-none transition-colors duration-state-change"
+              >
+                <ZoomIn className="w-4 h-4" aria-hidden="true" />
+              </button>
+              {zoom > 1 && (
+                <button
+                  type="button"
+                  onClick={handleResetZoom}
+                  aria-label="Repor zoom"
+                  title="Repor zoom"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleDownload}
+              disabled={downloadState === 'loading'}
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-sm hover:bg-light-primary-container disabled:opacity-70 transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
+              {downloadState === 'done' ? (
+                <>
+                  <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Descarregado</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{downloadState === 'loading' ? 'A baixar...' : 'Descarregar'}</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
 
