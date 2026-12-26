@@ -150,14 +150,13 @@
   animation-play-state: paused;
 }
 
-.animate-videos-marquee {
-  display: flex;
-  width: max-content;
-  animation: trabalhos-marquee 24s linear infinite;
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.animate-videos-marquee.is-paused {
-  animation-play-state: paused;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .animate-summary-marquee {
@@ -194,7 +193,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-trabalhos-marquee,
-  .animate-videos-marquee,
   .animate-summary-marquee {
     animation-play-state: paused;
   }
