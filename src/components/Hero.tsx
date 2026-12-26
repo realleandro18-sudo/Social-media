@@ -52,21 +52,17 @@ export function Hero() {
             wrapperClassName="md:col-span-5 min-w-0"
             className="flex flex-col gap-gutter-sm"
           >
-            <div className="relative w-full bg-light-primary rounded-xl pt-gutter-lg px-gutter-md flex items-end justify-center overflow-hidden min-h-[280px] md:min-h-[340px]">
-              <div
-                className="absolute top-gutter-md right-gutter-md w-4 h-4 rounded-full bg-light-secondary-container"
-                aria-hidden="true"
-              />
+            <div className="relative w-full max-w-sm mx-auto aspect-square bg-light-primary rounded-xl overflow-hidden border border-light-outline-variant">
               <SafeImage
                 src={PROFILE_IMAGE}
                 alt="Fotografia de Leandro Manuel Godinho Real"
-                className="w-full max-w-xs md:max-w-sm h-auto object-contain object-bottom relative z-10"
+                className="w-full h-full object-cover object-top relative z-10"
                 fallbackTitle="Leandro Real"
                 fallbackSubtitle="Social Media · Moçambique"
                 darkFallback
               />
             </div>
-            <div className="h-1.5 w-full bg-light-primary rounded-full" aria-hidden="true" />
+            <div className="h-1.5 w-full max-w-sm mx-auto bg-light-primary rounded-full" aria-hidden="true" />
           </ScrollReveal>
         </div>
       </div>
