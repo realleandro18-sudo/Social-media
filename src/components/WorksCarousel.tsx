@@ -7,7 +7,7 @@ interface WorksCarouselProps {
 }
 
 export function WorksCarousel({ onSelectWork }: WorksCarouselProps) {
-  const renderCard = (work: WorkItem, isDuplicate: boolean) => (
+  const renderCard = (work: WorkItem, idx: number, isDuplicate: boolean) => (
     <article
       key={`${isDuplicate ? 'dup' : 'main'}-${work.id}`}
       aria-hidden={isDuplicate || undefined}
@@ -28,6 +28,10 @@ export function WorksCarousel({ onSelectWork }: WorksCarouselProps) {
           <SafeImage
             src={work.image}
             alt={isDuplicate ? '' : work.alt}
+            width={288}
+            height={360}
+            loading={!isDuplicate && idx < 4 ? 'eager' : 'lazy'}
+            decoding="async"
             className={`w-full h-full ${
               work.fit === 'contain' ? 'object-contain' : 'object-cover'
             }`}
@@ -69,8 +73,8 @@ export function WorksCarousel({ onSelectWork }: WorksCarouselProps) {
         className="trabalhos-marquee-wrap w-full overflow-hidden py-1"
       >
         <div id="trabalhos-track" className="animate-trabalhos-marquee gap-gutter-lg px-gutter-md">
-          {WORKS_LIST.map((work) => renderCard(work, false))}
-          {WORKS_LIST.map((work) => renderCard(work, true))}
+          {WORKS_LIST.map((work, idx) => renderCard(work, idx, false))}
+          {WORKS_LIST.map((work, idx) => renderCard(work, idx, true))}
         </div>
       </ScrollReveal>
     </section>

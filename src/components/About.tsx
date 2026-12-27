@@ -22,7 +22,7 @@ export function About() {
           <div className="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
             <h3 className="font-title text-title-md text-light-primary">Resultados</h3>
             <p className="font-body text-body-md text-light-on-surface text-pretty">
-              No YouTube, o meu canal <strong>@decifrapet</strong> (criado em março de 2026) já soma <strong>+150 377 visualizações</strong>, 815 subscritores e 33 vídeos publicados. No Instagram, o perfil <strong>@analusaf.oficial</strong> atingiu <strong>+30 mil seguidores</strong> e <strong>+245 623 visualizações</strong>.
+              No YouTube, o meu canal <strong>Decifra Pet</strong> (criado em março de 2026) já soma <strong>+150 377 visualizações</strong>, 815 subscritores e 33 vídeos publicados. No Instagram, o perfil <strong>Ana Luisa Fernandes</strong> (<strong>@analusaf.oficial</strong>) atingiu <strong>+30 mil seguidores</strong> e <strong>+245 623 visualizações</strong>.
             </p>
           </div>
         </ScrollReveal>
@@ -39,7 +39,7 @@ export function About() {
             Comecei a criar conteúdo em 2024, no YouTube. Tentei várias vezes e nenhum vídeo chegou a viralizar, mas foi nessa fase que aprendi o essencial: escrever roteiros, criar ganchos que prendem a atenção nos primeiros segundos e contar histórias que as pessoas querem ver até ao fim.
           </p>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Em 2025 passei para o Instagram e pus em prática tudo o que tinha aprendido. Consegui viralizar o perfil <strong>@analusaf.oficial</strong>, alcançando mais de <strong>30 mil seguidores</strong> e <strong>+245 623 visualizações</strong>.
+            Em 2025 passei para o Instagram e pus em prática tudo o que tinha aprendido. Consegui viralizar o perfil <strong>Ana Luisa Fernandes</strong> (<strong>@analusaf.oficial</strong>), alcançando mais de <strong>30 mil seguidores</strong> e <strong>+245 623 visualizações</strong>.
           </p>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
             Depois estagiei durante um mês na <strong>BS Investimentos</strong>. Ali vi de perto como as redes sociais funcionam para um negócio encontrar clientes e aprendi muito sobre criação de conteúdo. Foi aí que decidi usar esse conhecimento para ajudar outras empresas.

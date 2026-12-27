@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Education } from './components/Education';
@@ -11,11 +11,14 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Process } from './components/Process';
-import { ProjectModal } from './components/ProjectModal';
 import { Services } from './components/Services';
 import { Videos } from './components/Videos';
 import { WorksCarousel } from './components/WorksCarousel';
 import { WORKS_LIST, type WorkItem } from './data/portfolioData';
+
+const ProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((module) => ({ default: module.ProjectModal }))
+);
 
 export default function App() {
   const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
@@ -45,12 +48,16 @@ export default function App() {
 
       <Footer />
 
-      <ProjectModal
-        work={selectedWork}
-        onClose={() => setSelectedWork(null)}
-        onPrev={() => handleStepWork(-1)}
-        onNext={() => handleStepWork(1)}
-      />
+      {selectedWork && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            work={selectedWork}
+            onClose={() => setSelectedWork(null)}
+            onPrev={() => handleStepWork(-1)}
+            onNext={() => handleStepWork(1)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

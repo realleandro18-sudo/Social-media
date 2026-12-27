@@ -64,7 +64,7 @@ export interface ContactLink {
 export const WHATSAPP_URL = 'https://wa.me/258833844852';
 
 export const PROFILE_IMAGE =
-  'https://yt3.googleusercontent.com/7bmBgTjJ2r8NeLEmUFwRYP4TPa6t3eTmdX6SoDzNEgQT8P9bngvE3esztDa7V76ug8nqUqglIA=s900-c-k-c0x00ffffff-no-rj';
+  'https://yt3.googleusercontent.com/7bmBgTjJ2r8NeLEmUFwRYP4TPa6t3eTmdX6SoDzNEgQT8P9bngvE3esztDa7V76ug8nqUqglIA=s600-c-k-c0x00ffffff-no-rj';
 
 export const NAV_LINKS = [
   { href: '#sobre', label: 'Sobre Mim' },
@@ -75,8 +75,8 @@ export const NAV_LINKS = [
 ] as const;
 
 export const HERO_STATS: StatItem[] = [
-  { value: '+150 377', label: 'VISUALIZAÇÕES NO YOUTUBE (@DECIFRAPET)' },
-  { value: '+30 000', label: 'SEGUIDORES NO INSTAGRAM' },
+  { value: '+150 377', label: 'VISUALIZAÇÕES NO YOUTUBE (DECIFRA PET)' },
+  { value: '+30 000', label: 'SEGUIDORES NO INSTAGRAM (ANA LUISA FERNANDES)' },
   { value: '+245 623', label: 'VISUALIZAÇÕES NO @ANALUSAF.OFICIAL' },
   { value: '2026', label: 'ESTÁGIO BS INVESTIMENTOS' },
 ];
@@ -439,7 +439,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
 ];
 
 export const MARQUEE_SUMMARY_TEXT =
-  'SOCIAL MEDIA · ROTEIRO · GRAVAÇÃO · EDIÇÃO · FLYERS · TRÁFEGO PAGO · VIBE CODING · YOUTUBE (@DECIFRAPET) · INSTAGRAM (@ANALUSAF.OFICIAL) · RELATÓRIOS SEMANAIS E MENSAIS · CLIQUE PARA WHATSAPP (833 844 852)';
+  'SOCIAL MEDIA · ROTEIRO · GRAVAÇÃO · EDIÇÃO · FLYERS · TRÁFEGO PAGO · VIBE CODING · YOUTUBE (DECIFRA PET) · INSTAGRAM (ANA LUISA FERNANDES · @ANALUSAF.OFICIAL) · RELATÓRIOS SEMANAIS E MENSAIS · CLIQUE PARA WHATSAPP (833 844 852)';
 
 export const SOCIAL_HANDLE = '@leandromgreal';
 

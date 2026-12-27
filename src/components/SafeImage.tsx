@@ -7,6 +7,11 @@ interface SafeImageProps {
   fallbackTitle?: string;
   fallbackSubtitle?: string;
   darkFallback?: boolean;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
 }
 
 export function SafeImage({
@@ -16,6 +21,11 @@ export function SafeImage({
   fallbackTitle,
   fallbackSubtitle,
   darkFallback = false,
+  loading,
+  decoding = 'async',
+  fetchPriority,
+  width,
+  height,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -54,6 +64,11 @@ export function SafeImage({
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

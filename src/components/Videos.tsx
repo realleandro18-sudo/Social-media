@@ -41,9 +41,9 @@ const YT_PLAYING = 1;
 const YT_PAUSED = 2;
 const YT_BUFFERING = 3;
 
-const AUTO_SCROLL_SPEED_PX_PER_SEC = 28;
-const END_PAUSE_MS = 1400;
-const USER_RESUME_DELAY_MS = 2200;
+const AUTO_SCROLL_SPEED_PX_PER_SEC = 75;
+const END_PAUSE_MS = 700;
+const USER_RESUME_DELAY_MS = 1500;
 
 let ytApiPromise: Promise<YTGlobal> | null = null;
 
@@ -97,54 +97,76 @@ export function Videos() {
     return window.location.origin;
   }, []);
 
-  // Connect YouTube IFrame API to detect play/pause/end directly on native iframes
+  // Connect YouTube IFrame API when section nears the viewport to detect play/pause/end
   useEffect(() => {
     mountedRef.current = true;
+    const track = trackRef.current;
+    if (!track) return;
 
-    loadYouTubeIframeAPI()
-      .then((YT) => {
-        if (!mountedRef.current) return;
+    let apiStarted = false;
 
-        VIDEOS_LIST.forEach((video) => {
-          const iframe = iframeRefs.current[video.id];
-          if (!iframe || playersRef.current[video.id]) return;
+    const initPlayers = () => {
+      if (apiStarted) return;
+      apiStarted = true;
 
-          playersRef.current[video.id] = new YT.Player(iframe, {
-            events: {
-              onStateChange: (event) => {
-                if (!mountedRef.current) return;
-                const state = event.data;
+      loadYouTubeIframeAPI()
+        .then((YT) => {
+          if (!mountedRef.current) return;
 
-                if (state === YT_PLAYING || state === YT_BUFFERING) {
-                  // Pause any other playing video so audio never overlaps
-                  if (activeVideoRef.current && activeVideoRef.current !== video.id) {
-                    playersRef.current[activeVideoRef.current]?.pauseVideo?.();
-                  }
-                  activeVideoRef.current = video.id;
-                  setHasActiveVideo(true);
-                } else if (state === YT_ENDED) {
-                  if (activeVideoRef.current === video.id) {
-                    activeVideoRef.current = null;
-                    setHasActiveVideo(false);
-                  }
-                } else if (state === YT_PAUSED) {
-                  // Keep auto-scroll paused while the user paused this video;
-                  // user can swipe freely at any time to browse the next video.
-                  if (activeVideoRef.current === video.id) {
+          VIDEOS_LIST.forEach((video) => {
+            const iframe = iframeRefs.current[video.id];
+            if (!iframe || playersRef.current[video.id]) return;
+
+            playersRef.current[video.id] = new YT.Player(iframe, {
+              events: {
+                onStateChange: (event) => {
+                  if (!mountedRef.current) return;
+                  const state = event.data;
+
+                  if (state === YT_PLAYING || state === YT_BUFFERING) {
+                    // Pause any other playing video so audio never overlaps
+                    if (activeVideoRef.current && activeVideoRef.current !== video.id) {
+                      playersRef.current[activeVideoRef.current]?.pauseVideo?.();
+                    }
+                    activeVideoRef.current = video.id;
                     setHasActiveVideo(true);
+                  } else if (state === YT_ENDED) {
+                    if (activeVideoRef.current === video.id) {
+                      activeVideoRef.current = null;
+                      setHasActiveVideo(false);
+                    }
+                  } else if (state === YT_PAUSED) {
+                    // Keep auto-scroll paused while the user paused this video;
+                    // user can swipe freely at any time to browse the next video.
+                    if (activeVideoRef.current === video.id) {
+                      setHasActiveVideo(true);
+                    }
                   }
-                }
+                },
               },
-            },
+            });
           });
+        })
+        .catch(() => {
+          // Fallback: native iframes remain fully interactive without auto-pause detection
         });
-      })
-      .catch(() => {
-        // Fallback: native iframes remain fully interactive without auto-pause detection
-      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          initPlayers();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px' }
+    );
+
+    observer.observe(track);
 
     return () => {
       mountedRef.current = false;
+      observer.disconnect();
     };
   }, []);
 
@@ -277,7 +299,11 @@ export function Videos() {
       </div>
 
       {/* Single responsive container: swipeable auto-scrolling strip on mobile, 3-column grid on desktop */}
-      <div className="md:max-w-6xl md:mx-auto md:px-page-margin">
+      <ScrollReveal
+        delayClass="delay-75"
+        wrapperClassName="md:max-w-6xl md:mx-auto md:px-page-margin"
+        className="w-full"
+      >
         <div
           ref={trackRef}
           id="videos-track"
@@ -335,7 +361,7 @@ export function Videos() {
             );
           })}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

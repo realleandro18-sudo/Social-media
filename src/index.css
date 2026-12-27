@@ -139,6 +139,7 @@
 .animate-trabalhos-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: trabalhos-marquee 92s linear infinite;
 }
 
@@ -162,6 +163,7 @@
 .animate-summary-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: trabalhos-marquee 28s linear infinite;
 }
 
@@ -171,9 +173,15 @@
 
 .scroll-reveal {
   transition-property: opacity, transform;
-  transition-duration: 500ms;
+  transition-duration: 260ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
+}
+
+@media (max-width: 767px) {
+  .scroll-reveal {
+    transition-delay: 0ms;
+  }
 }
 
 .scroll-reveal[data-state='visible'] {
@@ -183,12 +191,26 @@
 
 .scroll-reveal[data-state='below'] {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 18px, 0);
 }
 
 .scroll-reveal[data-state='above'] {
   opacity: 0;
-  transform: translate3d(0, -24px, 0);
+  transform: translate3d(0, -18px, 0);
+}
+
+@media (min-width: 768px) {
+  .scroll-reveal {
+    transition-duration: 380ms;
+  }
+
+  .scroll-reveal[data-state='below'] {
+    transform: translate3d(0, 24px, 0);
+  }
+
+  .scroll-reveal[data-state='above'] {
+    transform: translate3d(0, -24px, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

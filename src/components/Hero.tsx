@@ -16,53 +16,65 @@ export function Hero() {
           </h1>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+        <div className="relative md:grid md:grid-cols-12 md:gap-gutter-xl md:items-center">
           <ScrollReveal
-            wrapperClassName="md:col-span-7 min-w-0"
-            className="flex flex-col items-start text-left gap-gutter-md"
+            delayClass="delay-75"
+            wrapperClassName="md:col-span-5 md:order-2 min-w-0"
+            className="flex flex-col gap-gutter-sm"
           >
-            <h2 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface uppercase tracking-tight text-balance">
+            <div className="relative w-full min-h-[430px] aspect-[4/5] md:min-h-0 md:max-w-sm md:mx-auto md:aspect-square bg-light-primary rounded-xl overflow-hidden border border-light-outline-variant">
+              <SafeImage
+                src={PROFILE_IMAGE}
+                alt="Fotografia de Leandro Manuel Godinho Real"
+                width={600}
+                height={600}
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                className="w-full h-full object-cover object-top relative z-0"
+                fallbackTitle="Leandro Real"
+                fallbackSubtitle="Social Media · Moçambique"
+                darkFallback
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10 z-10 pointer-events-none md:hidden"
+              />
+            </div>
+            <div
+              className="h-1.5 w-full md:max-w-sm md:mx-auto bg-light-primary rounded-full"
+              aria-hidden="true"
+            />
+          </ScrollReveal>
+
+          <ScrollReveal
+            wrapperClassName="absolute inset-x-0 bottom-[14px] z-20 p-5 md:static md:inset-auto md:p-0 md:col-span-7 md:order-1 min-w-0"
+            className="flex flex-col items-start text-left gap-gutter-sm md:gap-gutter-md"
+          >
+            <h2 className="font-display text-display-lg-mobile md:text-display-lg text-white md:text-light-on-surface uppercase tracking-tight text-balance">
               Portfólio
             </h2>
-            <p className="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">
+            <p className="font-body text-body-md md:text-body-lg text-white/95 md:text-light-on-surface-variant max-w-xl text-pretty">
               Ajudo empresas a posicionarem-se nas redes sociais com estratégia, roteiro e edição para atrair mais clientes.
             </p>
 
-            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <div className="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md pt-gutter-xs">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                className="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 md:px-gutter-lg md:py-gutter-md rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary-container"
               >
                 Falar no WhatsApp
               </a>
               <a
                 href="#trabalhos"
-                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-opacity duration-state-change hover:opacity-90 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                className="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 md:px-gutter-lg md:py-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg transition-opacity duration-state-change hover:opacity-90 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
               >
                 <span>Ver Trabalhos</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
-          </ScrollReveal>
-
-          <ScrollReveal
-            delayClass="delay-100"
-            wrapperClassName="md:col-span-5 min-w-0"
-            className="flex flex-col gap-gutter-sm"
-          >
-            <div className="relative w-full max-w-sm mx-auto aspect-square bg-light-primary rounded-xl overflow-hidden border border-light-outline-variant">
-              <SafeImage
-                src={PROFILE_IMAGE}
-                alt="Fotografia de Leandro Manuel Godinho Real"
-                className="w-full h-full object-cover object-top relative z-10"
-                fallbackTitle="Leandro Real"
-                fallbackSubtitle="Social Media · Moçambique"
-                darkFallback
-              />
-            </div>
-            <div className="h-1.5 w-full max-w-sm mx-auto bg-light-primary rounded-full" aria-hidden="true" />
           </ScrollReveal>
         </div>
       </div>
